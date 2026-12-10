@@ -2,6 +2,12 @@
 
 A shared partner portal and attribution service for Bio U's Nagpur programme. A creator, social collaborator, gym, society or other partner can promote multiple placements. Each placement has a short link, QR, printable Code 128 and checkout code. Bio U can follow those placements through confirmed enquiries, bookings, paid completions, refunds and campaign contribution.
 
+## Hosted Partner Desk
+
+[Open the published ChatGPT Site](https://bio-u-partners-studio-v1.baba8yaga.chatgpt.site/) and choose **Operating workspace** to sign in. The public dashboard uses fictional programme data. The complete hosted implementation is in [chatgpt-site/](chatgpt-site/). Its [cutover guide](chatgpt-site/desk/docs/SITES-CUTOVER.md) covers roles, the booking service, Aayug and staging reconciliation. Run `npm --prefix chatgpt-site test` for the hosted tests.
+
+Choose one operating ledger for both upstream integrations. The service at the root of this repository is the alternative Node / Render deployment. The original standalone release is pinned at `18318abd0ddbb8a3b6ba81e0a13e6e658b5f10e7`. The hosted source mirrors ChatGPT Sites version 3, commit `78d21ddf742ee818fae16cdd0ad807fa4a714ad5`.
+
 ## Start here
 
 | Reader | Document |

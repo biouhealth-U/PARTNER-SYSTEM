@@ -12,3 +12,5 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npm test
+      - name: Verify the hosted Partner Desk
+        run: npm --prefix chatgpt-site test

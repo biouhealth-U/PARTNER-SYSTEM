@@ -1,0 +1,23 @@
+# Mohit's ChatGPT Sites cutover guide
+
+Use the hosted Partner Desk as the single programme ledger if the storefront and Aayug will report here. The included Node / Render implementation is an alternative host of the same service contract. Point both senders at the same chosen environment. Keeping two independent operating ledgers would split attribution, reimbursements and bank checks.
+
+## Demonstrate the programme
+
+1. Open the public Site. The sample overview contains fictional data through 10 December 2026. Change the reporting period and compare a creator's Reel, Story and profile link against a physical counter.
+2. Open a placement and download its QR or Code 128. A phone QR encodes a landing URL. A hardware 1D scanner returns the code for staff checkout. Opening sample artwork stays within the sample path.
+3. Follow a sample referral and create a sample booking. The original placement stays visible when the checkout code is changed. Record collection, completion, payment and a refund. The rehearsal uses browser-tab storage and fictional amounts.
+4. In Settlements, open a prepared or paid example statement. In Reports, compare net receipts, actual costs, partner fees, campaign expense and contribution. The original booking and payout workshop is also available at `/prototype`.
+
+## Turn on real operations
+
+1. Open `/portal` and sign in using the existing Site owner's ChatGPT account. Real records start empty. Under **Support & access**, grant separate named operating and finance accounts. Grant new accounts privately through the UI or operating procedures. Application and access setup do not send invitations or email.
+2. Create one approved creator and one offline partner. Use an exact verified ChatGPT email for partner membership. Add the commercial agreement, dates and a unique code per placement. Native impressions are daily numbers reported by the creator or transcribed from a platform export. Review sponsored content and the evidence of delivery privately.
+3. Set `PARTNER_ORIGIN` on the storefront and bot to the hosted Site origin. On the Site configure `DESK_BOOKING_SECRET` and `DESK_AAYUG_SECRET` in the private runtime settings. Give the matching values only to the respective server-side callers, where the integration adapters name them `BOOKING_SECRET` and `AAYUG_SECRET`. Choose a stable, separate customer identity key on the checkout backend. Retain the existing Site session secret for public referrals. Use a separate staging Site or datastore for test transactions.
+4. Apply the [source outbox schema](https://github.com/biouhealth-U/PARTNER-SYSTEM/blob/18318abd0ddbb8a3b6ba81e0a13e6e658b5f10e7/integrations/outbox.sql) to the **storefront D1 database**, and wire the price quote, reservation, committed order, outbox dispatch and expired reservation recovery. Use the code in `implementation/integrations/` in the handoff ZIP. Install `aayugBridge` in the existing verified WhatsApp flow. The portal and referral pages can operate before billing integration; confirmed enquiries and paid completion metrics need verified upstream events.
+5. Verify one direct booking, one website referral, one WhatsApp conversion and one staff barcode in staging. Test a website quote with analytics off, a duplicate delivery, a changed price, a collection-only refund, a merchandise refund and an after-settlement refund. Reconcile the first real cohort in the private acceptance record. Bank matching remains a two-person process outside the test environment.
+6. Monitor failed integration deliveries, oldest pending source event and prepared statements. Use the platform's supported D1 backup and restore facilities and rehearse recovery in a separate environment. The Node service's local-disk backup script applies only to the Node implementation. Reconcile recent real transfers after any restore before issuing further settlements.
+
+## Ownership of data
+
+The public sample is compiled from the fictional fixture. The public booking rehearsal uses only browser-tab data. The original workshop stores an isolated document per visitor. The operating workspace uses separate relational tables, scoped reads and server-side permissions. Customer hashes and operational patient-contact fields do not appear in partner reports. The hosted service expects opaque customer and order references and does not require test results or medical records. Each new measured visit clears up to 120 stored matching identifiers older than 31 days. On an idle Site, run the equivalent maintenance in an authorised database session before archival. Confirm internal retention and processing terms for each environment with the relevant owner.
