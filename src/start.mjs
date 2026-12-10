@@ -1,0 +1,13 @@
+import { createServer } from 'node:http';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { openDatabase } from './db.mjs';
+import { configuration } from './config.mjs';
+import { createHandler } from './http.mjs';
+const cfg=configuration(process.env);
+const file=process.env.DB_PATH??'/var/data/partners.sqlite';
+mkdirSync(dirname(file),{recursive:true,mode:0o700});
+const db=openDatabase(file);
+const server=createServer({requestTimeout:15000,headersTimeout:12000},createHandler(db,cfg));
+server.listen(Number(process.env.PORT??10000),'0.0.0.0');
+for(const s of ['SIGINT','SIGTERM']) process.once(s,()=>server.close(()=>{db.close();process.exit(0);}));

@@ -1,0 +1,14 @@
+{
+  "name": "bio-u-partners",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.12 <25"},
+  "scripts": {
+    "start": "node src/start.mjs",
+    "dev": "node scripts/local.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "backup": "node scripts/backup.mjs",
+    "retention": "node scripts/retention.mjs"
+  }
+}

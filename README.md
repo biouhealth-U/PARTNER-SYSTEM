@@ -6,7 +6,7 @@ A shared partner portal and attribution service for Bio U's Nagpur programme. A 
 
 | Reader | Document |
 | --- | --- |
-| Founder, operations and finance | [Business Requirements Document](docs/BUSINESS_REQUIREMENTS.md) |
+| Founder, operations and finance | [Business requirements](docs/BUSINESS_REQUIREMENTS.md) · [Editable Word document](docs/Bio-U-Partner-BRD.docx) |
 | Mohit / implementing engineer | [Implementation and launch runbook](docs/MOHIT_HANDOFF.md) |
 | Storefront, WhatsApp and booking developers | [Integration contracts and examples](docs/INTEGRATIONS.md) |
 | Operator accepting a release | [End-to-end acceptance checklist](docs/ACCEPTANCE.md) |

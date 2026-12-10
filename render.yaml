@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: bio-u-partners
+    runtime: node
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: partner-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: DB_PATH
+        value: /var/data/partners.sqlite
+      - key: ENABLE_PERFORMANCE
+        value: "false"
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: STOREFRONT_URL
+        sync: false
+      - key: WHATSAPP_NUMBER
+        sync: false
+      - key: CF_ACCESS_ISSUER
+        sync: false
+      - key: CF_ACCESS_AUD
+        sync: false
+      - key: OPS_EMAILS
+        sync: false
+      - key: FINANCE_EMAILS
+        sync: false
+      - key: BOOKING_SECRET
+        sync: false
+      - key: AAYUG_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
