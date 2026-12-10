@@ -122,3 +122,17 @@ test('Applications, partner support and staff response stay scoped',t=>{
   assert.equal(dashboard(x.db,{partner}).tickets[0].response,'New asset ready.');
   assert.throws(()=>x.ops('metric',{}, {email,partner}),/Operations access/);
 });
+
+test('Staff-confirmed counter and camp visits count without a booking and cannot be duplicated or credited twice', t=>{
+ const x=fixture(t),p=x.partner('host'),c=x.campaign(p,'Public camp');x.asset(c,'SOCIAL01');
+ const d={reference:'REG-97',code:'https://desk.example.invalid/q/SOCIAL01',setting:'camp',method:'qr'};
+ assert.deepEqual(x.ops('checkin',d),{reference:'REG-97',code:'SOCIAL01'});
+ assert.deepEqual(x.ops('checkin',d),x.api('checkin',d,'EV-97'));
+ assert.throws(()=>x.ops('checkin',{...d,setting:'counter'}),/different details/);
+ assert.throws(()=>x.api('checkin',d,'EV-BOT','aayug'),/cannot perform/);
+ assert.throws(()=>x.ops('checkin',d,{partner:p,email:'host@example.invalid'}),/Operations/);
+ const row=dashboard(x.db,{partner:p}).rows[0];assert.deepEqual([row.attendedVisits,row.visits,row.leads,row.bookings],[1,0,0,0]);
+ x.ops('partner_status',{partner:p,status:'paused',reason:'End of promotion'});
+ assert.throws(()=>x.ops('checkin',{...d,reference:'REG-98'}),/inactive/);
+ assert.equal(x.ops('checkin',d).reference,'REG-97');
+});

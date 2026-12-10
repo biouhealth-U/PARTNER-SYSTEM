@@ -14,6 +14,7 @@ export function definition(op,s){
   metric:['Record platform metrics',[['code','Placement',A],['day','Reporting day','date'],['impressions','Impressions','integer'],['reach','Daily reach','integer'],['source','Source',['creator_reported','platform_export']]]],
   expense:['Record campaign expense',[camp,['reference','Unique accounting line','text'],['amount','Actual cost (₹)','money'],reason]],
   deliverable:['Accept creative deliverable',[camp,['proof','Public permalink or evidence:ID','text']]],
+  checkin:['Record attended visit',[['code','Scan or enter referral code','text'],['reference','Opaque visit reference from the staff register','text'],['setting','Visit setting',['counter','camp','home_collection']],['method','Code entry',['barcode','typed','qr']]]],
   review:['Review booking',[['order','Booking reference','text'],['decision','Decision',['approved','held','declined','correct']],['code','New code for a correction',A,false],reason]],
   prepare_batch:['Prepare settlement',[partner]],
   verify_batch:['Reconcile settlement',[['batch','Prepared statement',B],['outcome','Bank outcome',['paid','failed','void']],opt('reference','Bank or UPI reference for a paid transfer'),reason,['bankMatched','Bank evidence confirms amount after a later adjustment',[['false','Standard reconciliation'],['true','Verified exception']]]]],

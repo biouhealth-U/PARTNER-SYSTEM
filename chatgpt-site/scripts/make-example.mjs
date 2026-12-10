@@ -36,6 +36,7 @@ for(let n=0;n<90;n++){
   for(let j=0;j<v;j++){const id='V'+(++seq);run('INSERT INTO visits VALUES(?,?,?,?,?,?)',id,code,qr?'qr':'link','example-'+seq,at,at);
    if(random()<.72)run('INSERT INTO actions VALUES(?,?,?)',id,random()<.34?'whatsapp':'website',at);}
   for(let j=0;j<leads;j++)run('INSERT INTO leads VALUES(?,?,?,?)','L'+(++seq),code,random()<.48?'whatsapp':'website',at);
+  for(let j=0;j<Math.floor(leads*(qr?.82:.55));j++) run('INSERT INTO checkins VALUES(?,?,?,?,?)','DEMO-'+code+'-'+n+'-'+j,code,qr?'counter':'camp',qr?'barcode':'typed',at);
   for(let j=0;j<orders;j++){
    const oid='SP-'+String(++booking).padStart(5,'0'), completed=random()<.78,cancel=!completed&&random()<.32;
    const amount=[129900,179900,229900][Math.floor(random()*3)], fee=random()<.18?15000:0, paid=completed?amount+fee:0;

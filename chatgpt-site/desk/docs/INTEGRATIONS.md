@@ -101,3 +101,15 @@ Mutable operations require top-level `eventId`; replay of identical content retu
 | `cancel` | Source cancellation before completion, following a refund of any money already captured. A full pre-service refund cancels the partner order automatically. |
 
 A full refund followed by a separate lifecycle cancellation should be treated as the same outcome in the upstream adapter. Retain distinct provider references for distinct events and keep originals for reconciliation. See the [booking and bot adapters](../integrations/) and [integration tests](../tests/).
+
+## In-person attendance
+
+Staff can record an attended counter, camp or home collection in the operating workspace when a customer presents a creator code, Code 128 or referral QR. Enter the reference from the reception or collection register. Keep it opaque and re-use it for retries. One visit can be recorded before any order exists. Staff can still complete a subsequent booking with its normal checkout flow.
+
+For a reception-system integration, persist the reference before sending and use the booking-scope adapter on the server.
+
+```js
+await checkoutBridge({origin,secret}).recordCheckin('CAMP-0087','MIRA-REEL','camp','barcode');
+```
+
+The signed operation is `checkin` with `{reference,code,setting,method}`. Supported settings are `counter`, `camp` and `home_collection`. Methods are `barcode`, `qr` or `typed`. A scanned referral landing URL is accepted as the code. Conflicting reuse returns 409. Replaying the original visit returns the recorded reference. An unknown or inactive placement rejects a new visit. Aayug and partner accounts cannot attest attendance. Programme reports expose the aggregate to the placement owner or named collaborator.

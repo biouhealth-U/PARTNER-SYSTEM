@@ -1,5 +1,5 @@
 # Business Requirements Document
-## Bio U Partner Programme · Version 1.0 · 10 December 2026
+## Bio U Partner Programme · Version 1.1 · 10 December 2026
 
 **Business outcome.** Bio U should be able to answer “Which Nagpur partner, post or counter brought us a customer who completed and paid, and what contribution did that business earn?” A customer must be able to book at the correct price. A partner must be able to see where their credit and payout came from. Operations must be able to resolve mistakes without rewriting history.
 
@@ -32,6 +32,7 @@
 | BR-10 | Protect payouts and keep an intelligible statement. | Operations prepares a batch after the hold, minimum and cadence. Independent finance confirms a bank reference or records failure. Post-payment refunds carry forward. A paused partner can still be paid. |
 | BR-11 | Explain channel economics and allow review. | Partner and date-specific reports show attributed volume, while operations can compare acquisition spend and contribution across campaigns. A partner can export their placement results and statement and raise a support request. |
 | BR-12 | Support durable, private operation and fault recovery. | Restricted accounts only see their permitted records. Verified server inputs, event receipts, source-system outbox, reservation recovery, immutable accounting entries, backup and restore protect against restarts, timeouts and repeated delivery. |
+| BR-13 | Count an attended counter, camp or home-collection visit even when there is no booking. | Authorised staff or the signed booking service records one opaque visit reference with a placement code or scanned QR. Retrying the same attendance counts once. A different placement or setting on the same reference raises a conflict. Partners see aggregate attendance. |
 
 ### Campaign and attribution policy
 
@@ -48,6 +49,7 @@
 | Measure | Definition and use |
 | --- | --- |
 | Landing views | Rendered campaign page reported by the page script. The counter has no visitor ID. Reloads can count. Known preview clients and browser privacy signals are excluded. |
+| Staff-confirmed visits | One attended encounter per opaque reception or collection reference. Record it on arrival, including a visitor who leaves without purchasing. Report it separately from online visits, enquiries and bookings. |
 | Measured visits | Consented browser sessions by placement and link/QR channel, deduplicated within 30 minutes of activity. A shared device can represent multiple people. Ordinary bookings and codes continue with analytics off. |
 | Confirmed enquiries | A unique upstream CRM enquiry reference. Native reach, page views and WhatsApp button taps alone do not qualify. |
 | Paid completions | Bookings from the selected creation cohort that completed service, captured the full charge and retain a positive net receipt after refunds. |

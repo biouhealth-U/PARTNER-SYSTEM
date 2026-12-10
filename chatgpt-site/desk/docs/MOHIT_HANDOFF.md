@@ -55,6 +55,8 @@ References: [Cloudflare Access application token verification](https://developer
 5. Operations prepares an eligible statement. Finance checks the payee using the existing restricted vendor process, checks bank evidence and records the exact transfer reference. Portal actions record bank outcomes and never initiate a bank transfer. A failure releases lines for a later batch. If the bank already moved the exact prepared amount just before a refund, the verifier can record a bank-matched exception with evidence and a reason; the offset remains for the next statement. Never retry a transfer whose outcome is unknown.
 6. Export placement results and statement lines as required. Partner and assisted views exclude private unit costs, free-text review notes and customer identifiers. Tickets and free-text fields are for programme operations. Do not insert reports, customer contact information or bank details.
 
+Record confirmed physical visits at the point of attendance, even if the visitor leaves before booking. A repeated attendance reference is safe to submit. Compare the location register with the staff-confirmed visit count before measuring campaign performance.
+
 ### 5. Back up, monitor and recover
 
 - **Health and logs.** Monitor `GET /healthz` and server errors. Alert on old or blocked storefront events, repeated invalid signatures, overdue uncommitted reservations, low disk space, evidence or cost gaps, and prepared transfers awaiting bank reconciliation. Dashboard profitability relies on posted actual costs. Monitor source-side completion of cost posting before renewing a campaign.

@@ -109,3 +109,21 @@ export function campaignExpense(db,data,actor,now) {
   audit(db,actor,'record_campaign_cost',key,c.id,now);
   return { expense:key };
 }
+
+// One reference comes from one attended visit in the reception or collection register.
+export function recordCheckin(db,data,actor,now) {
+  const reference=ref(data.reference), entry=field(data.code,320);
+  const scanned=entry.match(/^https:\/\/[^/?#\s]+\/(?:q|r)\/([a-z0-9-]{3,32})\/?$/i);
+  const asset=code(scanned?scanned[1]:entry);
+  const setting=choice(data.setting,['counter','camp','home_collection']);
+  const method=choice(data.method,['barcode','typed','qr']);
+  const existing=db.prepare('SELECT code,setting,method FROM checkins WHERE reference=?').get(reference);
+  if (existing) {
+    check(existing.code===asset && existing.setting===setting && existing.method===method,'This visit reference has different details',409);
+    return {reference,code:asset};
+  }
+  check(active(placement(db,asset),now),'This placement is inactive or unknown',409);
+  db.prepare('INSERT INTO checkins(reference,code,setting,method,created) VALUES(?,?,?,?,?)').run(reference,asset,setting,method,now);
+  audit(db,actor,'checkin',reference,asset+' / '+setting+' / '+method,now);
+  return {reference,code:asset};
+}

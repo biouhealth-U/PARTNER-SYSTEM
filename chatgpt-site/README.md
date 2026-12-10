@@ -27,6 +27,8 @@ Local preview uses a fictional loopback owner and a separate SQLite database ins
 
 The Sites database uses relational D1 tables. Each business mutation validates state, queues its accounting and audit writes and commits them together using a revision guard. Reports use native parameterized D1 queries. The compiled example dataset is separate from operating records. The legacy sandbox retains its existing D1 table. All monetary fields use integer paise. QR encoder attribution is included.
 
+In **Bookings**, operations can record a physical counter, camp or home-collection visit using the staff register reference and scanned or typed placement code. Reports and placement exports show these separately from website visits and bookings. The signed booking adapter can post the same attendance from a reception system.
+
 ## Operating configuration
 
 | Sites variable | Value supplied through private deployment settings |

@@ -10,6 +10,7 @@ export function report(db, partner, start=0, end=8640000000000000) {
           WHERE first>=?1 AND first<?2 GROUP BY code),
     a AS (SELECT v.code,SUM(a.channel='website') websiteClicks,SUM(a.channel='whatsapp') whatsappClicks
           FROM actions a JOIN visits v ON v.id=a.visit WHERE a.time>=?1 AND a.time<?2 GROUP BY v.code),
+    h AS (SELECT code,COUNT(*) attendedVisits FROM checkins WHERE created>=?1 AND created<?2 GROUP BY code),
     l AS (SELECT code,COUNT(*) leads FROM leads WHERE created>=?1 AND created<?2 GROUP BY code),
     o AS (SELECT code,COUNT(*) bookings,SUM(mode='manual') enteredCodes,SUM(mode='barcode') barcodeBookings,SUM(mode='whatsapp_code') whatsappCodes,SUM(channel='whatsapp') whatsappBookings,
           SUM(completed IS NOT NULL AND cancelled IS NULL AND captured=amount-discount+collection AND captured-refund_package-refund_collection>0) paidCompleted,
@@ -21,13 +22,13 @@ export function report(db, partner, start=0, end=8640000000000000) {
     m AS (SELECT code,SUM(impressions) impressions FROM metrics WHERE day>=?3 AND day<?4 GROUP BY code)
     SELECT x.code,x.label,x.platform,x.format,x.handle,x.medium,x.assist,c.id campaign,c.name campaignName,
     c.partner,p.name partnerName,c.model,COALESCE(pv.pageViews,0) pageViews,COALESCE(v.visits,0) visits,COALESCE(scans,0) scans,COALESCE(linkVisits,0) linkVisits,
-    COALESCE(websiteClicks,0) websiteClicks,COALESCE(whatsappClicks,0) whatsappClicks,COALESCE(l.leads,0) leads,
+    COALESCE(websiteClicks,0) websiteClicks,COALESCE(whatsappClicks,0) whatsappClicks,COALESCE(l.leads,0) leads,COALESCE(h.attendedVisits,0) attendedVisits,
     COALESCE(bookings,0) bookings,COALESCE(enteredCodes,0) enteredCodes,COALESCE(barcodeBookings,0) barcodeBookings,COALESCE(whatsappCodes,0) whatsappCodes,COALESCE(whatsappBookings,0) whatsappBookings,
     COALESCE(paidCompleted,0) paidCompleted,COALESCE(acquired,0) acquired,COALESCE(cancellations,0) cancellations,
     COALESCE(refunds,0) refunds,COALESCE(receipts,0) receipts,COALESCE(cost,0) cost, m.impressions
     FROM placements x JOIN campaigns c ON c.id=x.campaign JOIN partners p ON p.id=c.partner
     LEFT JOIN pv ON pv.code=x.code LEFT JOIN v ON v.code=x.code LEFT JOIN a ON a.code=x.code LEFT JOIN l ON l.code=x.code LEFT JOIN o ON o.code=x.code
-    LEFT JOIN n ON n.code=x.code LEFT JOIN m ON m.code=x.code
+    LEFT JOIN h ON h.code=x.code LEFT JOIN n ON n.code=x.code LEFT JOIN m ON m.code=x.code
     WHERE ?5='' OR c.partner=?5 OR x.assist=?5 ORDER BY p.name,c.name,x.label`;
   const ist = t => new Date(Math.min(t,4102444800000)+19800000).toISOString().slice(0,10);
   const rows=db.prepare(q).all({'1':start,'2':end,'3':ist(start),'4':ist(end),'5':scope});

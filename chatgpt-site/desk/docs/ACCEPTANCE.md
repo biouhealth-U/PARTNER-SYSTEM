@@ -30,6 +30,10 @@ The release review also rasterized the generated QR and Code 128 SVGs and decode
 | Engineering | Interrupt event delivery, force an expired uncommitted checkout, restart staging and restore an online backup to an isolated volume. | Replayed events have one effect. Orders stay in source order. Released offers can be reused. Restored counts and latest transfer match the private control records. |
 | Business owner | Review the first pilot cohort against receipts and approved budgets and disclosure evidence. | Agreement, cost, channel source, attributed new customers, contribution and outstanding balances can each be explained. Record the decision to expand, revise or pause. |
 
+### Attended visit rehearsal
+
+Have a customer present a creator's barcode at a counter or camp without buying. Authorised operations records the code, setting, entry method and one opaque visit reference. Check that the creator sees exactly one attended visit and that online visits, enquiries, bookings and earnings stay unchanged. Repeat the reference and confirm the count stays at one. Reuse it with different details and confirm the discrepancy reaches operations.
+
 ### Daily exception review
 
 Check inactive/expired placements still receiving traffic, campaigns missing spend records, enquired-but-unbooked leads, pending or blocked event delivery, disputed attribution, unmatched receipts, outstanding negative balances and prepared transfers awaiting independent confirmation. Some signals live in the storefront outbox, source accounting or campaign tracker. Review those alongside the portal. Record the decision and owner for each exception before increasing campaign spend.

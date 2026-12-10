@@ -122,3 +122,17 @@ test('A new measured visit expires old browser matching identifiers and retains 
  const r=await f.call('/visit/link/REEL01',{method:'POST',headers:{origin:f.root,cookie:'bu_measure=on'},body:new URLSearchParams({token})});
  assert.equal(r.status,204);assert.deepEqual({...f.DB.sql.prepare("SELECT code,visitor FROM visits WHERE id='old'").get()},{code:'REEL01',visitor:''});
 });
+
+test('Actual attendance is scoped, accepted once across staff and the booking service and independent of web visits or sales',async t=>{
+ const f=fixture(t),{p}=await f.setup(),d={reference:'CAMP-057',setting:'camp',method:'barcode',code:'reel01'};
+ await f.action('checkin',d);await f.api('checkin',{...d,code:'https://desk.example.invalid/q/REEL01'},'SOURCE-057');
+ await assert.rejects(f.action('checkin',{...d,setting:'counter'}),e=>e.status===409);
+ await assert.rejects(f.action('checkin',d,'creator@example.invalid'),e=>e.status===403);
+ await assert.rejects(f.api('checkin',d,'BOT-057','aayug'),e=>e.status===403);
+ const s=await (await f.call('/api/desk',{email:'creator@example.invalid'})).json();
+ assert.deepEqual([s.rows[0].attendedVisits,s.rows[0].visits,s.rows[0].leads,s.rows[0].bookings],[1,0,0,0]);
+ assert.equal(s.timeline.find(x=>x.kind==='attended').n,1);assert.ok(!JSON.stringify(s).includes('CAMP-057'));
+ await f.action('partner_status',{partner:p,status:'paused',reason:'End of promotion'});
+ await assert.rejects(f.action('checkin',{...d,reference:'CAMP-058'}),e=>e.status===409);
+ const example=await (await f.call('/api/desk?workspace=sample')).json();assert.ok(example.rows.some(r=>r.attendedVisits>0));
+});

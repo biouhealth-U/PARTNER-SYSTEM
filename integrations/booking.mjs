@@ -14,6 +14,7 @@ export function checkoutBridge(credentials) {
   const call=partnerClient({...credentials,scope:'booking'});
   return {
     quote:intent=>call('quote',intent),
+    recordCheckin:(reference,code,setting,method)=>call('checkin',{reference,code,setting,method},'checkin:'+reference),
     reserve:(order,intent,accepted)=>call('book',{...intent,order,expectedTotal:accepted.total,
       expectedDiscount:accepted.discount,expectedCode:accepted.code},'book:'+order),
     release:order=>call('release_reservation',{order},'release:'+order),

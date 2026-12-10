@@ -1,7 +1,7 @@
 import { audit, check, choice, code, digest, field, id, one, ref, transaction } from './db.mjs';
 import { acceptDeliverable, prepareBatch, verifyBatch } from './finance.mjs';
 import { attribution, book, bookingChannels, orderEvent, quote, reviewOrder } from './orders.mjs';
-import { active, campaignExpense, closeCampaign, createCampaign, createPartner, createPlacement, placement, recordMetric, setStatus } from './program.mjs';
+import { active, campaignExpense, closeCampaign, createCampaign, createPartner, createPlacement, placement, recordCheckin, recordMetric, setStatus } from './program.mjs';
 
 export function integration(db,data,scope,now,cfg) {
   const op=field(data.op,30);
@@ -19,6 +19,7 @@ export function integration(db,data,scope,now,cfg) {
     if (old) {check(old.digest===fingerprint,'Event ID was reused with different content',409);return JSON.parse(old.result);}
     let result;
     if(op==='book') result=book(db,d,now,cfg);
+    else if(op==='checkin') result=recordCheckin(db,d,'booking',now);
     else if(op==='release_reservation') {
       const key=ref(d.order),o=db.prepare('SELECT * FROM orders WHERE id=?').get(key);
       if(o && o.cancelled===null) {
@@ -66,6 +67,7 @@ export function staffAction(db,body,identity,now,cfg) {
       case 'campaign': return createCampaign(db,d,actor,now,cfg);
       case 'close_campaign':return closeCampaign(db,d,actor,now);
       case 'placement':return createPlacement(db,d,actor,now);
+      case 'checkin':return recordCheckin(db,d,actor,now);
       case 'metric':return recordMetric(db,d,actor,now);
       case 'expense':return campaignExpense(db,d,actor,now);
       case 'deliverable':return acceptDeliverable(db,d,actor,now,cfg);
